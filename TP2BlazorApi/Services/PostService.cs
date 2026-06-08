@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace TP2BlazorApi.Models
+namespace TP2BlazorApi.Services
 {
     // Modelo que representa una publicación de JSONPlaceholder.
     public class PostService

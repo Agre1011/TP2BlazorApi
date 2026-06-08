@@ -1,4 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
+using TP2BlazorApi.Models;
+using TP2BlazorApi.Services;
 
 namespace TP2BlazorApi
 {
@@ -15,9 +17,18 @@ namespace TP2BlazorApi
                 });
 
             builder.Services.AddMauiBlazorWebView();
+            // Configura HttpClient con la URL base de JSONPlaceholder.
+            builder.Services.AddScoped(sp =>
+                new HttpClient
+                {
+                    BaseAddress = new Uri("https://jsonplaceholder.typicode.com/")
+                });
+
+            // Registra PostService para poder usarlo en los componentes Razor.
+            builder.Services.AddScoped<PostService>();
 
 #if DEBUG
-    		builder.Services.AddBlazorWebViewDeveloperTools();
+            builder.Services.AddBlazorWebViewDeveloperTools();
     		builder.Logging.AddDebug();
 #endif
 
