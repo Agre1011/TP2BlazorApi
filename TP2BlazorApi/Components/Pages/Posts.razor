@@ -11,16 +11,24 @@
     Esta pantalla obtiene datos desde la API externa JSONPlaceholder usando el método HTTP GET.
 </p>
 
+@if (!string.IsNullOrEmpty(mensajeExito))
+{
+    <div class="alert alert-success">
+        @mensajeExito
+    </div>
+}
+
+@if (!string.IsNullOrEmpty(mensajeError))
+{
+    <div class="alert alert-danger">
+        @mensajeError
+    </div>
+}
+
 @if (cargando)
 {
     <div class="alert alert-info">
         Cargando publicaciones...
-    </div>
-}
-else if (!string.IsNullOrEmpty(mensajeError))
-{
-    <div class="alert alert-danger">
-        @mensajeError
     </div>
 }
 else if (posts == null || posts.Count == 0)
@@ -51,9 +59,17 @@ else
                     <td>@post.Title</td>
                     <td>@post.Body</td>
                     <td>
-                        <a class="btn btn-sm btn-info" href="detalle-post/@post.Id">
+                        <a class="btn btn-sm btn-info me-1" href="detalle-post/@post.Id">
                             Ver detalle
                         </a>
+
+                        <a class="btn btn-sm btn-warning me-1" href="editar-post/@post.Id">
+                            Editar
+                        </a>
+
+                        <button class="btn btn-sm btn-danger" @onclick="() => EliminarPost(post.Id)">
+                            Eliminar
+                        </button>
                     </td>
                 </tr>
             }
@@ -71,6 +87,9 @@ else
     // Variable para mostrar errores si la API falla.
     private string? mensajeError;
 
+    // Variable para mostrar mensajes de éxito.
+    private string? mensajeExito;
+
     protected override async Task OnInitializedAsync()
     {
         try
@@ -85,6 +104,39 @@ else
         finally
         {
             cargando = false;
+        }
+    }
+
+    private async Task EliminarPost(int id)
+    {
+        try
+        {
+            mensajeExito = null;
+            mensajeError = null;
+
+            // Llamamos al servicio para hacer DELETE /posts/{id}
+            var eliminado = await PostService.DeletePostAsync(id);
+
+            if (eliminado)
+            {
+                mensajeExito = $"Publicación ID {id} eliminada correctamente mediante DELETE.";
+
+                // Quitamos el post de la lista local para que desaparezca visualmente de la tabla.
+                var postAEliminar = posts?.FirstOrDefault(p => p.Id == id);
+
+                if (postAEliminar != null)
+                {
+                    posts!.Remove(postAEliminar);
+                }
+            }
+            else
+            {
+                mensajeError = "La API no confirmó la eliminación.";
+            }
+        }
+        catch (Exception ex)
+        {
+            mensajeError = $"Ocurrió un error al eliminar la publicación: {ex.Message}";
         }
     }
 }
