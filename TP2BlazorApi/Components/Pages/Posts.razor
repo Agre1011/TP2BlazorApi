@@ -38,6 +38,7 @@ else
                 <th>UserId</th>
                 <th>Título</th>
                 <th>Contenido</th>
+                <th>Acciones</th>
             </tr>
         </thead>
 
@@ -49,6 +50,11 @@ else
                     <td>@post.UserId</td>
                     <td>@post.Title</td>
                     <td>@post.Body</td>
+                    <td>
+                        <a class="btn btn-sm btn-info" href="detalle-post/@post.Id">
+                            Ver detalle
+                        </a>
+                    </td>
                 </tr>
             }
         </tbody>
