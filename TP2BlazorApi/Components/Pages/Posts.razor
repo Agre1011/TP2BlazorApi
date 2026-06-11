@@ -1,0 +1,84 @@
+﻿@page "/posts"
+
+@using TP2BlazorApi.Models
+@using TP2BlazorApi.Services
+
+@inject PostService PostService
+
+<h3>Listado de publicaciones</h3>
+
+<p>
+    Esta pantalla obtiene datos desde la API externa JSONPlaceholder usando el método HTTP GET.
+</p>
+
+@if (cargando)
+{
+    <div class="alert alert-info">
+        Cargando publicaciones...
+    </div>
+}
+else if (!string.IsNullOrEmpty(mensajeError))
+{
+    <div class="alert alert-danger">
+        @mensajeError
+    </div>
+}
+else if (posts == null || posts.Count == 0)
+{
+    <div class="alert alert-warning">
+        No se encontraron publicaciones.
+    </div>
+}
+else
+{
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>UserId</th>
+                <th>Título</th>
+                <th>Contenido</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var post in posts)
+            {
+                <tr>
+                    <td>@post.Id</td>
+                    <td>@post.UserId</td>
+                    <td>@post.Title</td>
+                    <td>@post.Body</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    // Lista donde guardamos los posts recibidos desde la API.
+    private List<Post>? posts;
+
+    // Variable para controlar si la pantalla está cargando.
+    private bool cargando = true;
+
+    // Variable para mostrar errores si la API falla.
+    private string? mensajeError;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            // Llamamos al servicio, y el servicio llama a la API usando HttpClient.
+            posts = await PostService.GetPostsAsync();
+        }
+        catch (Exception ex)
+        {
+            mensajeError = $"Ocurrió un error al obtener las publicaciones: {ex.Message}";
+        }
+        finally
+        {
+            cargando = false;
+        }
+    }
+}
