@@ -66,18 +66,20 @@ else
                     <td>@post.UserId</td>
                     <td>@post.Title</td>
                     <td>@post.Body</td>
-                    <td>
-                        <a class="btn btn-sm btn-info me-1" href="detalle-post/@post.Id">
-                            Ver detalle
-                        </a>
+                    <td style="min-width: 230px;">
+                        <div class="d-flex gap-2">
+                            <a class="btn btn-sm btn-info" href="detalle-post/@post.Id">
+                                Detalle
+                            </a>
 
-                        <a class="btn btn-sm btn-warning me-1" href="editar-post/@post.Id">
-                            Editar
-                        </a>
+                            <a class="btn btn-sm btn-warning" href="editar-post/@post.Id">
+                                Editar
+                            </a>
 
-                        <button class="btn btn-sm btn-danger" @onclick="() => EliminarPost(post.Id)">
-                            Eliminar
-                        </button>
+                            <button class="btn btn-sm btn-danger" @onclick="() => EliminarPost(post.Id)">
+                                Eliminar
+                            </button>
+                        </div>
                     </td>
                 </tr>
             }
