@@ -1,5 +1,24 @@
 ﻿@page "/"
 
-<h1>Hello, world!</h1>
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h2 class="card-title">Trabajo Práctico - Blazor Hybrid y API REST</h2>
 
-Welcome to your new app.
+        <p class="card-text">
+            Esta aplicación fue desarrollada en .NET MAUI Blazor Hybrid y consume una API REST externa utilizando HttpClient.
+        </p>
+
+        <p class="card-text">
+            El recurso utilizado es <strong>Publicaciones</strong>, obtenido desde JSONPlaceholder.
+            Desde la aplicación se implementan operaciones GET, POST, PUT y DELETE.
+        </p>
+
+        <a class="btn btn-primary" href="posts">
+            Ver publicaciones
+        </a>
+
+        <a class="btn btn-success ms-2" href="crear-post">
+            Crear publicación
+        </a>
+    </div>
+</div>
