@@ -5,11 +5,19 @@
 
 @inject PostService PostService
 
-<h3>Gestión de publicaciones</h3>
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <h3 class="card-title mb-2">Gestión de publicaciones</h3>
 
-<p>
-    Desde esta pantalla se listan, consultan, editan y eliminan publicaciones consumidas desde la API externa JSONPlaceholder.
-</p>
+        <p class="card-text">
+            Desde esta pantalla se listan, consultan, editan y eliminan publicaciones consumidas desde la API externa JSONPlaceholder.
+        </p>
+
+        <a class="btn btn-primary" href="crear-post">
+            Nueva publicación
+        </a>
+    </div>
+</div>
 
 @if (!string.IsNullOrEmpty(mensajeExito))
 {
